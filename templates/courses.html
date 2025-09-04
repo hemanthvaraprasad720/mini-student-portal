@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Courses List{% endblock %}
+{% block content %}
+  <div class="card shadow">
+    <div class="card-header bg-warning text-center fw-bold">Courses List</div>
+    <ul class="list-group list-group-flush">
+      {% if courses %}
+        {% for c in courses %}
+          <li class="list-group-item">{{ c.course_name }}</li>
+        {% endfor %}
+      {% else %}
+        <li class="list-group-item text-muted">No courses available.</li>
+      {% endif %}
+    </ul>
+  </div>
+{% endblock %}

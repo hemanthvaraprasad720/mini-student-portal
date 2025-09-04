@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Home · Mini Student Portal{% endblock %}
+{% block content %}
+  <div class="row g-4 align-items-stretch mt-5">
+    <div class="col-md-6 col-lg-3">
+      <a class="text-decoration-none" href="{{ url_for('register_student') }}">
+        <div class="card h-100 lift shadow-sm">
+          <div class="card-body">
+            <div class="icon-circle mb-3">📝</div>
+            <h5 class="card-title">Register Student</h5>
+            <p class="card-text text-muted">Add a new student with name, email and course.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <a class="text-decoration-none" href="{{ url_for('students_list') }}">
+        <div class="card h-100 lift shadow-sm">
+          <div class="card-body">
+            <div class="icon-circle mb-3">👥</div>
+            <h5 class="card-title">View Students</h5>
+            <p class="card-text text-muted">See all registered students in a clean table.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <a class="text-decoration-none" href="{{ url_for('courses_list') }}">
+        <div class="card h-100 lift shadow-sm">
+          <div class="card-body">
+            <div class="icon-circle mb-3">📚</div>
+            <h5 class="card-title">View Courses</h5>
+            <p class="card-text text-muted">Browse available courses you can enroll into.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <a class="text-decoration-none" href="{{ url_for('add_course') }}">
+        <div class="card h-100 lift shadow-sm">
+          <div class="card-body">
+            <div class="icon-circle mb-3">➕</div>
+            <h5 class="card-title">Add Course</h5>
+            <p class="card-text text-muted">Create a new course for students to select.</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+{% endblock %}

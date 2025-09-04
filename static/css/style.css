@@ -1,0 +1,12 @@
+body {
+  background: #f9f9fb;
+}
+.navbar {
+  background: linear-gradient(135deg, #5b7cfa, #6a4cff);
+}
+.card {
+  border-radius: 10px;
+}
+.btn {
+  border-radius: 8px;
+}

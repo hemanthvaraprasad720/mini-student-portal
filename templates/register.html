@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Register Student{% endblock %}
+{% block content %}
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white text-center fw-bold">Register Student</div>
+    <div class="card-body">
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Name</label>
+          <input type="text" class="form-control" name="name" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" name="email" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Course</label>
+          <select class="form-select" name="course" required>
+            <option value="" disabled selected>Select Course</option>
+            {% for c in courses %}
+              <option value="{{ c.id }}">{{ c.course_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-success">Register</button>
+        <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}
