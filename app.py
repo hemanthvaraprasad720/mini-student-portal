@@ -1,7 +1,7 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
 import pymysql
 from pymysql.cursors import DictCursor
-
+    
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",
@@ -101,6 +101,32 @@ def add_course():
         finally:
             conn.close()
     return render_template("add_course.html")
+
+@app.route("/chat", methods=["POST"])
+def chat():
+    data = request.get_json() or {}
+    user_msg = data.get("message", "").lower()
+
+    if "register" in user_msg:
+        reply = "You can register using the signup form on the homepage."
+    elif "login" in user_msg:
+        reply = "Enter your username and password on the login page."
+    elif "marks" in user_msg:
+        reply = "Marks are available in your profile under 'Results'."
+    elif "course" in user_msg:
+        reply = "You can view available courses in the 'Courses' section."
+    elif "student list" in user_msg:
+        reply = "You can check the list of all registered students in the Students section."
+    elif "hello" in user_msg or "hi" in user_msg:
+        reply = "Hello! How can I assist you today?"
+    else:
+        reply = "Hi! I'm your Student Assistant Bot. Ask me about registration, login, or marks."
+
+    return jsonify({"reply": reply})
+
+@app.route("/chatbot")
+def chatbot_page():
+    return render_template("chat.html")
 
 if __name__ == "__main__":
     app.run(debug=True, port = 5001)

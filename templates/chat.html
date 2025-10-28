@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Chatbot · Student Assistant{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6">
+    <div class="card shadow-lg border-0">
+      <div class="card-header bg-primary text-white text-center">
+        <h5 class="mb-0">🤖 Student Assistant Chatbot</h5>
+      </div>
+      <div class="card-body bg-light">
+        <!-- Chat Display -->
+        <div id="chat-box" class="p-3 mb-3 border rounded bg-white" 
+             style="height: 300px; overflow-y: auto; font-size: 15px;">
+          <p class="text-muted">👋 Hi! I'm your Student Assistant Bot. 
+          Ask me about registration, login, marks, or courses.</p>
+        </div>
+
+        <!-- Input -->
+        <div class="input-group">
+          <input id="msg" type="text" class="form-control" placeholder="Type your message..." />
+          <button class="btn btn-primary" onclick="sendMsg()">Send</button>
+        </div>
+      </div>
+      <div class="card-footer text-center text-muted">
+        💬 Chat powered by Flask · {{ title or "Student Portal" }}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+async function sendMsg() {
+  const msgBox = document.getElementById("msg");
+  const chatBox = document.getElementById("chat-box");
+  const message = msgBox.value.trim();
+
+  if (!message) return;
+  msgBox.value = "";
+  chatBox.innerHTML += `<p><b>You:</b> ${message}</p>`;
+
+  // Send to backend
+  const res = await fetch("/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message })
+  });
+
+  const data = await res.json();
+  chatBox.innerHTML += `<p class="text-primary"><b>Bot:</b> ${data.reply}</p>`;
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+{% endblock %}
